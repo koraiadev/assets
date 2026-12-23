@@ -1,0 +1,350 @@
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관련기사</title> <!-- CSS 파일 연결 -->
+    <meta property="og:description" content="대한민국 AI 산업의 균형 발전과 윤리적 규제, 글로벌 협력을 통해 지속 가능한 AI 정책 생태계를 조성하는 한국인공지능정책원입니다다.">
+    <meta property="og:title" content="한국인공지능정책원" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://github.com/aiforumkoraia/aiforumkoraia.github.io/blob/main/img/og25_img.png?raw=true" />
+    <link rel="icon" href="https://koraia.org/default/img/symbol.ico">
+    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/responsive-header.css" />
+    <style>
+        /* Gallery grid styling */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+            width: 90%;
+        }
+
+        .gallery-item {
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid #f0f0f0;
+            border-radius: 4px;
+            transition: box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-text {
+            padding: 0px 8px;
+            text-align: center;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .gallery-title {
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Show only 2 lines */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+            line-clamp: 2; /* Standard property for compatibility */
+            max-height: 3.4em; /* 2 lines with line-height: 1.7em */
+        }
+
+
+
+
+        .gallery-text p {
+            margin: 0;
+            line-height: 1.7em;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .modal-content h2 {
+            margin: 0 0 12px;
+            font-size: 24px;
+        }
+
+        .modal-content p {
+            margin: 0 0 16px;
+            line-height: 1.6;
+        }
+
+        .modal-close {
+            display: block;
+            text-align: right;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #007BFF;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <!-- 사이트 로고나 텍스트 -->
+            <a href="/"><img src="public/images/logo_B.svg" alt=""></a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li>
+                    <a href="javascript:void(0);">정책원 소개</a>
+                    <ul class="submenu">
+                        <li><a href="greeting" style="color: white;">인사말</a></li>
+                        <li><a href="vision" style="color: white;">비전</a></li>
+                        <li><a href="expected-outcomes" style="color: white;">기대효과</a></li>
+                        <li><a href="overview" style="color: white;">개요</a></li>
+                        <li><a href="organization" style="color: white;">조직구성</a></li>
+                        <li></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:void(0);">정책원 활동</a>
+                    <ul class="submenu">
+                        <li><a href="annual-plan" style="color: white;">연간 활동 계획</a></li>
+                        <li><a href="key-topics" style="color: white;">주요 주제</a></li>
+                        <li><a href="key-deliverables" style="color: white;">주요 산출물</a></li>
+                        <li></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:void(0);">정책원 소식</a>
+                    <ul class="submenu">
+                        
+                        <li><a href="news" style="color: white;">관련기사</a></li>
+                        <li><a href="events" style="color: white;">행사안내</a></li>
+                        <li><a href="media" style="color: white;">사진/영상</a></li>
+                        <li></li>
+                    </ul>
+                </li>
+                <li><a href="membership-form">입회원서</a>
+                    <ul class="submenu">
+                        <li><a href="membership-form" style="color: white;">입회원서</a></li>
+                        <li></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- 햄버거 메뉴 버튼 -->
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- 모바일 네비게이션 오버레이 -->
+    <div class="mobile-nav-overlay"></div>
+
+    <!-- 모바일 네비게이션 메뉴 -->
+    <nav class="mobile-nav">
+        <div class="mobile-nav-header">
+            <img src="public/images/logo_B.svg" alt="한국인공지능정책원 로고" style="height: 30px;">
+            <button class="mobile-nav-close">&times;</button>
+        </div>
+        <ul>
+            <li>
+                <a href="javascript:void(0);">
+                    정책원 소개
+                    <button class="submenu-toggle">&#9662;</button>
+                </a>
+                <ul class="mobile-submenu">
+                    <li><a href="greeting">인사말</a></li>
+                    <li><a href="vision">비전</a></li>
+                    <li><a href="expected-outcomes">기대효과</a></li>
+                    <li><a href="overview">개요</a></li>
+                    <li><a href="organization">조직구성</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:void(0);">
+                    정책원 활동
+                    <button class="submenu-toggle">&#9662;</button>
+                </a>
+                <ul class="mobile-submenu">
+                    <li><a href="annual-plan">연간 활동 계획</a></li>
+                    <li><a href="key-topics">주요 주제</a></li>
+                    <li><a href="key-deliverables">주요 산출물</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:void(0);">
+                    정책원 소식
+                    <button class="submenu-toggle">&#9662;</button>
+                </a>
+                <ul class="mobile-submenu">
+                    <li><a href="news">관련기사</a></li>
+                    <li><a href="events">행사안내</a></li>
+                    <li><a href="media">사진/영상</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="membership-form">입회원서</a>
+            </li>
+        </ul>
+    </nav>
+
+    <section>
+        <div class="nav_banner">
+            <p class="nav_banner_text">정책원 활동</p>
+            <div class="breadcrumb">홈 <img style="margin: 0 20px;" src="public/images/arrow.svg" alt="arrow"> 정책원 소식
+                <img style="margin: 0 20px;" src="public/images/arrow.svg" alt="arrow"> 관련기사
+            </div>
+    </section>
+
+    <section>
+        <h1 class="head_title">관련기사<br><img src="public/images/Line 18.svg" alt="Line 18" style="margin-top: 16px;"></h1>
+        <div class="content">
+            <div class="gallery">
+                <!-- Dynamic content will be injected here by JavaScript -->
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="footer_logo">
+                <img src="public/images/logo_B.svg" alt="">
+                <img src="public/images/to_top_btn.svg" alt="">
+
+            </div>
+            <div class="footer_text">
+                <p>서울특별시 마포구 백범로 88 (대흥동) 경총회관 3층<br>
+                    T. 02-713-4800・F. 02-6971-8901・E-mail. info@koraia.org</p>
+            </div>
+
+            <hr style="background: #011131; height: 0.3px;">
+            <div class="footer_copylight">ⓒ 2025 AI Policy Forum, All Rights Reserved.</div>
+
+    </footer>
+
+    <script>
+        document.querySelector('.footer_logo img:last-child').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        async function fetchArticles() {
+            try {
+                const response = await fetch('https://we.koraia.org:5001/api/articles');
+                const result = await response.json();
+
+                if (result.success) {
+                    const gallery = document.querySelector('.gallery');
+                    gallery.innerHTML = ''; // Clear existing content
+
+                    result.data.forEach(article => {
+                        const articleImage = article.image_path.startsWith('http') ? article.image_path : `https://we.koraia.org:5001/static/uploads/${article.image_path}`;
+
+                        const galleryItem = document.createElement('div');
+                        galleryItem.className = 'gallery-item';
+
+                        galleryItem.innerHTML = `
+                            <img src="${articleImage}" alt="${article.title}" class="gallery-img">
+                            <div class="gallery-text">
+                                <p class="gallery-title"><strong>${article.title}</strong></p>
+                                <small style="color: gray;">${new Date(article.upload_date).toLocaleDateString()}</small>
+                                ${article.article_link ? '<br>' : ''}
+                            </div>
+                        `;
+
+                        galleryItem.addEventListener('click', () => {
+                            if (article.article_link) {
+                                window.open(article.article_link, '_blank');
+                            } else {
+                                showModal(article);
+                            }
+                        });
+
+                        gallery.appendChild(galleryItem);
+                    });
+                } else {
+                    console.error('Failed to fetch articles:', result);
+                }
+            } catch (error) {
+                console.error('Error fetching articles:', error);
+            }
+        }
+
+        function showModal(article) {
+            const modal = document.querySelector('.modal');
+            const modalContent = modal.querySelector('.modal-content');
+
+            const articleImage = article.image_path.startsWith('http') ? article.image_path : `https://we.koraia.org:5001/static/uploads/${article.image_path}`;
+
+            modalContent.innerHTML = `
+                <img src="${articleImage}" alt="${article.title}">
+                <h2>${article.title}</h2>
+                ${article.article_link ? `<p>${article.article_link}</p>` : '<p>기사 링크가 없습니다.</p>'}
+                <small style="color: gray;">${new Date(article.upload_date).toLocaleDateString()}</small>
+                ${article.article_link ? `<br><a href="${article.article_link}" target="_blank" style="color: #007BFF; text-decoration: none; margin-top: 10px; display: inline-block;">기사 원문 보기 ↗</a>` : ''}
+                <span class="modal-close">닫기</span>
+            `;
+
+            modal.style.display = 'flex';
+
+            modal.querySelector('.modal-close').addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchArticles();
+
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = '<div class="modal-content"></div>';
+            document.body.appendChild(modal);
+        });
+    </script>
+    <script src="js/common.js"></script>
+    <script src="js/mobile-nav.js"></script>
+</body>
+
+</html>

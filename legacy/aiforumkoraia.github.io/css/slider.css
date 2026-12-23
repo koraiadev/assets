@@ -1,0 +1,315 @@
+/* Simple and Lightweight Slider Styles */
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 1;
+    transition: all 0.6s ease-in-out;
+}
+
+.slide.active {
+    left: 0;
+    opacity: 1;
+}
+
+/* Simple Background with Subtle Animation */
+.simple-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.slide-bg-1 {
+    background: linear-gradient(
+        135deg,
+        #0f1419 0%,
+        #1a2332 25%,
+        #2d3748 50%,
+        #1a2332 75%,
+        #0f1419 100%
+    );
+    animation: gentleShift 12s ease-in-out infinite;
+}
+
+.slide-bg-2 {
+    background: linear-gradient(
+        -45deg,
+        #1a1a2e 0%,
+        #16213e 25%,
+        #0f1419 50%,
+        #16213e 75%,
+        #1a1a2e 100%
+    );
+    animation: gentleShift 15s ease-in-out infinite reverse;
+}
+
+@keyframes gentleShift {
+    0%, 100% {
+        background-size: 100% 100%;
+        filter: brightness(1);
+    }
+    50% {
+        background-size: 110% 110%;
+        filter: brightness(1.1);
+    }
+}
+
+/* Slide Content Styles */
+.slide-content {
+    position: absolute;
+    top: 60%;
+    left: 43%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    text-align: center;
+    font-family: SUIT !important;
+    font-size: 16px !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    line-height: 24px !important;
+    z-index: 10;
+}
+
+.slide-content-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.slide-content-left {
+    flex: 1;
+}
+
+.slide-content-divider {
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, #44cbe4, transparent);
+    opacity: 0.8;
+}
+
+.slide-content-right {
+    flex: 1.2;
+    text-align: left;
+}
+
+.slide-content h2 {
+    color: #fff;
+    font-family: "S-Core Dream";
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 60px;
+    margin-bottom: 0;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.slide-content p {
+    color: #fff;
+    font-family: SUIT;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    opacity: 0.9;
+}
+
+.btn {
+    display: flex;
+    width: 320px;
+    height: 60px;
+    padding: 10px 50px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid #44cbe4;
+    background-color: transparent;
+    color: #44cbe4;
+    text-align: center;
+    font-family: SUIT;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(68, 203, 228, 0.2);
+}
+
+.btn:hover {
+    background-color: #44cbe4;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(68, 203, 228, 0.4);
+}
+
+/* Carousel Indicators */
+.carousel-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 20;
+}
+
+.carousel-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-indicator.active,
+.carousel-indicator:hover {
+    background: #44cbe4;
+    border-color: #44cbe4;
+    box-shadow: 0 0 15px rgba(68, 203, 228, 0.6);
+    transform: scale(1.2);
+}
+
+/* Header styles for main page */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.header.hide {
+    transform: translateY(-100%);
+}
+
+.header:hover {
+    background-color: white;
+}
+
+.header:hover .nav ul li a {
+    color: black;
+}
+
+.header:hover .logo a img {
+    content: url('../poster/logo_black_edtion.svg');
+}
+
+.nav ul li a {
+    color: white;
+}
+
+header nav ul li a:hover {
+    color: #3b59e2 !important;
+}
+
+/* Mobile responsive */
+@media screen and (max-width: 768px) {
+    .slide-content {
+        left: 50%;
+        top: 50%;
+        width: 90%;
+        padding: 0 20px;
+    }
+    
+    .slide-content-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .slide-content-divider {
+        width: 100px;
+        height: 2px;
+        background: linear-gradient(to right, transparent, #44cbe4, transparent);
+    }
+    
+    .slide-content-right {
+        text-align: center;
+    }
+    
+    .slide-content h2 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+    
+    .btn {
+        width: 250px;
+        height: 50px;
+        font-size: 20px;
+        line-height: 50px;
+        margin: 0 auto;
+    }
+    
+    .carousel-indicators {
+        bottom: 20px;
+    }
+    
+    .carousel-indicator {
+        width: 10px;
+        height: 10px;
+    }
+    
+    /* Disable animations on mobile for performance */
+    .simple-bg {
+        animation: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .slide-content h2 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+    
+    .slide-content p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    
+    .btn {
+        width: 200px;
+        height: 45px;
+        font-size: 18px;
+        line-height: 45px;
+    }
+}
+
+/* Performance optimization for lower-end devices */
+@media (prefers-reduced-motion: reduce) {
+    .simple-bg {
+        animation: none;
+    }
+    
+    .slide {
+        transition: opacity 0.3s ease;
+    }
+    
+    .btn {
+        transition: background-color 0.2s ease;
+    }
+}
