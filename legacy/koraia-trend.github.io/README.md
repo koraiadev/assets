@@ -1,1 +1,0 @@
-# koraia-trend.github.io
